@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 ans de Guillaume 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink: #FF3CAC;
+  --purple: #784BA0;
+  --blue: #2B86C5;
+  --yellow: #FFE066;
+  --orange: #FF7043;
+  --green: #00E5A0;
+  --dark: #0f0a1e;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  cursor: default;
+}
+
+/* BG animé */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+.bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 20%, rgba(255,60,172,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(43,134,197,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(120,75,160,0.12) 0%, transparent 70%);
+  animation: bgPulse 6s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Disco ball */
+.disco {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, white, #aaa);
+  box-shadow:
+    0 0 0 2px #888,
+    0 4px 30px rgba(255,255,255,0.3),
+    0 0 60px rgba(255,255,255,0.1);
+  animation: discoDrop 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both, discoSpin 8s linear 1.3s infinite;
+  z-index: 50;
+  overflow: hidden;
+}
+.disco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(255,255,255,0.7) 0deg, rgba(200,200,200,0.3) 10deg,
+    rgba(255,255,255,0.7) 20deg, rgba(180,180,180,0.2) 30deg
+  );
+}
+@keyframes discoDrop {
+  from { transform: translateX(-50%) translateY(-200px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes discoSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Rayons disco */
+.rays {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 49;
+  pointer-events: none;
+}
+.ray {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 0;
+  transform-origin: top center;
+  animation: rayAppear 0.5s ease-out 1.3s both, rayPulse 2s ease-in-out infinite;
+}
+@keyframes rayAppear {
+  to { height: 600px; }
+}
+@keyframes rayPulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.5; }
+}
+
+/* Confettis */
+.confetti-field { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.cf {
+  position: absolute;
+  top: -15px;
+  width: 10px;
+  height: 10px;
+  animation: cfFall var(--d, 5s) ease-in var(--dl, 0s) infinite;
+  opacity: 0;
+}
+@keyframes cfFall {
+  0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(1); }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(var(--rot, 720deg)) scale(0.5); }
+}
+
+/* Bulles flottantes */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubbleRise var(--br-d, 8s) ease-in var(--br-dl, 0s) infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+@keyframes bubbleRise {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.15; }
+  100% { opacity: 0; transform: translateY(-110vh) scale(1.2); }
+}
+
+/* CARTE */
+.card-wrap {
+  position: relative;
+  z-index: 20;
+  animation: cardIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.7) rotate(-3deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.card {
+  width: 420px;
+  background: rgba(15, 10, 30, 0.92);
+  border-radius: 28px;
+  border: 2px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  padding: 40px 36px 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,60,172,0.3),
+    0 20px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(255,60,172,0.1),
+    0 0 100px rgba(43,134,197,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #FF3CAC, #784BA0, #2B86C5, #FF3CAC);
+  background-size: 300% 300%;
+  z-index: -1;
+  animation: borderAnim 4s linear infinite;
+}
+@keyframes borderAnim {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Emojis décoratifs flottants */
+.emoji-float {
+  position: absolute;
+  font-size: 22px;
+  animation: emojiFloat var(--ef-d, 4s) ease-in-out var(--ef-dl, 0s) infinite alternate;
+  pointer-events: none;
+  user-select: none;
+}
+@keyframes emojiFloat {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Header */
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s both;
+  box-shadow: 0 4px 15px rgba(255,60,172,0.4);
+}
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.header-center { text-align: center; }
+
+.subtitle {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 600;
+  margin-bottom: 4px;
+  animation: fadeUp 0.6s 1.4s both;
+}
+
+.big50 {
+  font-family: 'Pacifico', cursive;
+  font-size: 100px;
+  line-height: 0.95;
+  background: linear-gradient(135deg, #FFE066 0%, #FF7043 40%, #FF3CAC 70%, #784BA0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(255,60,172,0.5));
+  animation: fadeUp 0.7s 1.5s both, bigPulse 3s 2.5s ease-in-out infinite;
+  letter-spacing: -4px;
+}
+@keyframes bigPulse {
+  0%, 100% { filter: drop-shadow(0 4px 20px rgba(255,60,172,0.4)); }
+  50% { filter: drop-shadow(0 4px 40px rgba(255,200,0,0.6)); }
+}
+
+.ans-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: -4px;
+  animation: fadeUp 0.6s 1.6s both;
+}
+
+.nom {
+  font-family: 'Boogaloo', cursive;
+  font-size: 46px;
+  color: white;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 20px rgba(255,60,172,0.5),
+    0 0 40px rgba(255,60,172,0.2);
+  animation: fadeUp 0.6s 1.7s both;
+  margin-top: 2px;
+}
+
+.invite-phrase {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 600;
+  margin-top: 10px;
+  line-height: 1.6;
+  animation: fadeUp 0.6s 1.85s both;
+}
+
+/* Divider wavy */
+.wave-div {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--pink), var(--blue), var(--green), transparent);
+  border-radius: 2px;
+  margin: 16px 0;
+  opacity: 0.5;
+  animation: fadeUp 0.5s 1.9s both;
+}
+
+/* Infos */
+.infos { display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.6s 2s both; }
+
+.info-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+.info-pill:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,60,172,0.3);
+  transform: translateX(4px);
+}
+
+.info-pill.clickable {
+  cursor: pointer;
+  position: relative;
+}
+.info-pill.clickable:hover {
+  background: rgba(255,60,172,0.1);
+  border-color: rgba(255,60,172,0.5);
+  transform: translateX(4px) scale(1.01);
+  box-shadow: 0 4px 20px rgba(255,60,172,0.15);
+}
+.info-pill.clickable:active {
+  transform: translateX(2px) scale(0.99);
+}
+
+.click-hint {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pink);
+  opacity: 0;
+  transition: opacity 0.3s;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.info-pill.clickable:hover .click-hint { opacity: 1; }
+
+.icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.icon-wrap.cal  { background: linear-gradient(135deg, rgba(255,224,102,0.2), rgba(255,112,67,0.2)); }
+.icon-wrap.clock { background: linear-gradient(135deg, rgba(255,60,172,0.2), rgba(120,75,160,0.2)); }
+.icon-wrap.pin  { background: linear-gradient(135deg, rgba(0,229,160,0.2), rgba(43,134,197,0.2)); }
+
+.info-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.info-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.info-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+.info-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 1px;
+}
+
+/* Tooltip GPS */
+.gps-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 40px;
+  box-shadow: 0 8px 30px rgba(255,60,172,0.5);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+}
+.gps-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 4px;
+  animation: fadeUp 0.5s 2.1s both;
+}
+.rsvp-pill {
+  display: inline-block;
+  border: 1px solid rgba(255,60,172,0.5);
+  color: rgba(255,255,255,0.75);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 30px;
+  background: rgba(255,60,172,0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.rsvp-pill:hover {
+  background: rgba(255,60,172,0.2);
+  border-color: rgba(255,60,172,0.9);
+  color: white;
+  box-shadow: 0 4px 20px rgba(255,60,172,0.3);
+}
+.numero {
+  display: none;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.1em;
+  animation: fadeUp 0.4s ease both;
+}
+
+
+.footer-emoji { font-size: 14px; color: rgba(255,255,255,0.2); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- Disco ball -->
+<div class="disco"></div>
+<div class="rays" id="rays"></div>
+
+<!-- Confettis -->
+<div class="confetti-field" id="confetti"></div>
+
+<!-- Bulles -->
+<div id="bubbles"></div>
+
+<!-- CARTE -->
+<div class="card-wrap">
+  <div class="card">
+
+    <div class="header-center">
+      <div><span class="badge">Réservez la date</span></div>
+      <div class="subtitle">Vous êtes conviés à célébrer les</div>
+      <div class="big50">50</div>
+      <div class="ans-label">ans de</div>
+      <div class="nom">Guillaume</div>
+
+    </div>
+
+    <div class="wave-div"></div>
+
+    <div class="infos">
+
+      <!-- Date -->
+      <div class="info-pill">
+        <div class="icon-wrap cal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#FFE066">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Date</span>
+          <span class="info-value">Samedi 29 août 2026</span>
+        </div>
+      </div>
+
+      <!-- Heure -->
+      <div class="info-pill">
+        <div class="icon-wrap clock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#FF3CAC">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Horaire</span>
+          <span class="info-value">De 19h jusqu'au bout de la nuit</span>
+          <span class="info-sub">On verra bien quand ça s'arrête !</span>
+        </div>
+      </div>
+
+      <!-- Lieu cliquable -->
+      <div class="info-pill clickable" onclick="openLocation()" title="Ouvrir dans Maps">
+        <div class="icon-wrap pin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#00E5A0">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="info-label">Lieu</span>
+          <span class="info-value">Une cave à Montlouis-sur-Loire</span>
+          <span class="info-sub">Cliquer pour obtenir l'itinéraire</span>
+        </div>
+        <span class="click-hint">Voir sur la carte</span>
+      </div>
+
+    </div>
+
+    <div class="wave-div"></div>
+
+    <div class="footer">
+      <div class="rsvp-pill" id="rsvp-pill">Réponse souhaitée avant le 30 juin</div>
+      <div class="numero" id="numero">+33 6 26 39 53 98</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast GPS -->
+<div class="gps-toast" id="toast">Ouverture de la carte…</div>
+
+<script>
+// ──── Afficher numéro — fiable mobile ────
+(function() {
+  function toggle(e) {
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+    const n = document.getElementById('numero');
+    n.style.display = (n.style.display === 'block') ? 'none' : 'block';
+  }
+  window.addEventListener('DOMContentLoaded', function() {
+    const pill = document.getElementById('rsvp-pill');
+    pill.addEventListener('click',    toggle, { passive: false });
+    pill.addEventListener('touchend', toggle, { passive: false });
+  });
+})();
+
+// ──── Ajouter au calendrier ────
+function ajouterCalendrier(e) {
+  e.stopPropagation();
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Guillaume 50 ans//FR',
+    'BEGIN:VEVENT',
+    'DTSTART:20260829T190000',
+    'DTEND:20260830T060000',
+    'SUMMARY:50 ans de Guillaume 🎉',
+    'DESCRIPTION:Venez fêter les 50 ans de Guillaume !',
+    'LOCATION:Cave à Montlouis-sur-Loire (47.3857778\\, 0.8038916)',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    window.open('data:text/calendar;charset=utf8,' + encodeURIComponent(ics));
+    return;
+  }
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'guillaume-50ans.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+
+const raysEl = document.getElementById('rays');
+const rayColors = ['#FF3CAC','#FFE066','#00E5A0','#2B86C5','#FF7043','#C77DFF','#fff'];
+for (let i = 0; i < 12; i++) {
+  const r = document.createElement('div');
+  r.classList.add('ray');
+  const angle = (i / 12) * 360;
+  r.style.cssText = `
+    transform: rotate(${angle}deg);
+    background: linear-gradient(to bottom, ${rayColors[i % rayColors.length]}, transparent);
+    opacity: 0.2;
+    animation-delay: ${1.3 + i * 0.03}s, ${i * 0.2}s;
+  `;
+  raysEl.appendChild(r);
+}
+
+// ──── Confettis ────
+const cField = document.getElementById('confetti');
+const cColors = ['#FF3CAC','#FFE066','#00E5A0','#2B86C5','#FF7043','#C77DFF','#ffffff','#FF6B6B'];
+const cShapes = ['border-radius:50%','border-radius:2px','border-radius:0;transform:rotate(45deg)'];
+for (let i = 0; i < 70; i++) {
+  const c = document.createElement('div');
+  c.classList.add('cf');
+  const w = Math.random() * 8 + 5, h = Math.random() * 8 + 4;
+  c.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${w}px; height: ${h}px;
+    background: ${cColors[Math.floor(Math.random() * cColors.length)]};
+    ${cShapes[Math.floor(Math.random() * cShapes.length)]};
+    --d: ${Math.random() * 5 + 4}s;
+    --dl: ${Math.random() * 7}s;
+    --rot: ${(Math.random() > 0.5 ? '' : '-')}${Math.floor(Math.random() * 720 + 360)}deg;
+  `;
+  cField.appendChild(c);
+}
+
+// ──── Bulles ────
+const bubblesEl = document.getElementById('bubbles');
+const bColors = ['rgba(255,60,172,','rgba(43,134,197,','rgba(0,229,160,','rgba(255,224,102,','rgba(120,75,160,'];
+for (let i = 0; i < 20; i++) {
+  const b = document.createElement('div');
+  b.classList.add('bubble');
+  const sz = Math.random() * 30 + 10;
+  const col = bColors[Math.floor(Math.random() * bColors.length)];
+  b.style.cssText = `
+    width: ${sz}px; height: ${sz}px;
+    left: ${Math.random() * 100}%;
+    bottom: -60px;
+    background: ${col}0.15)};
+    border: 1px solid ${col}0.3)};
+    --br-d: ${Math.random() * 6 + 5}s;
+    --br-dl: ${Math.random() * 8}s;
+  `;
+  bubblesEl.appendChild(b);
+}
+
+// ──── Ouvrir GPS ────
+function openLocation() {
+  const lat = 47.3857778, lng = 0.8038916;
+
+  // Afficher le toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+
+  // Détecter iOS / Android / Desktop et ouvrir le bon lien
+  const ua = navigator.userAgent;
+  let url;
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    url = `maps://maps.apple.com/?q=${lat},${lng}&ll=${lat},${lng}`;
+  } else if (/Android/.test(ua)) {
+    url = `geo:${lat},${lng}?q=${lat},${lng}(Cave+mystérieuse)`;
+  } else {
+    url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+  }
+  setTimeout(() => window.open(url, '_blank'), 400);
+}
+
+// ──── Effet clic : explosion de confettis ────
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.info-pill.clickable')) return;
+  if (e.target.closest('.rsvp-pill')) return;
+  burst(e.clientX, e.clientY, 8);
+});
+document.addEventListener('touchend', function(e) {
+  if (e.target.closest('.info-pill.clickable')) return;
+  if (e.target.closest('.rsvp-pill')) return;
+  const t = e.changedTouches[0];
+  burst(t.clientX, t.clientY, 8);
+});
+function burst(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div');
+    const angle = (i / n) * 360;
+    const dist = Math.random() * 80 + 40;
+    const col = cColors[Math.floor(Math.random() * cColors.length)];
+    el.style.cssText = `
+      position: fixed; left: ${x}px; top: ${y}px;
+      width: 8px; height: 8px;
+      background: ${col};
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+      transition: transform 0.7s ease-out, opacity 0.7s ease-out;
+    `;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      const rad = (angle * Math.PI) / 180;
+      el.style.transform = `translate(${Math.cos(rad)*dist}px, ${Math.sin(rad)*dist}px) scale(0.2)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 800);
+  }
+}
+</script>
+</body>
+</html>
